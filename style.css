@@ -1764,8 +1764,8 @@ a:hover, a:active {
 }
 
 
-/* Temporary visibility settings: content remains in the source. */
+/* Temporary hidden content: markup and project assets are intentionally preserved. */
 .commerce-section,
-.temporarily-hidden {
+.card.temporarily-hidden {
   display: none !important;
 }
