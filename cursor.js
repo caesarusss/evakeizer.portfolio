@@ -403,6 +403,10 @@ class ProjectView {
 
     this.specialProjects = {
       'mindplug': this.setupMindplugProject.bind(this),
+      'music zine': this.setupMusicZineProject.bind(this),
+      'event posters': this.setupEventPostersProject.bind(this),
+      'berlin zine': this.setupBerlinZineProject.bind(this),
+      'bookbinding zine': this.setupBookbindingZineProject.bind(this),
       'korean calendar': this.setupCalendarProject.bind(this),
       'terracotta': this.setupTerracottaProject.bind(this),
       'vintage': this.setupVintageProject.bind(this),
@@ -429,8 +433,14 @@ class ProjectView {
   `,
 
       'music zine': `
-    <strong>Music zine</strong> — an experimental zine exploring music and visual culture.
+    a zine about my 2025' musical discoveries
   `,
+      'berlin zine': `
+    a zine based on the song heroes by david bowie.
+    <br>berlin, memory, loneliness, identity
+  `,
+      'event posters': '',
+      'bookbinding zine': '',
 
       'korean calendar': `
     <strong>A calendar for Korean laboring folks</strong> — a calendar for Korean workers with a focus on weekends and public holidays. The set includes a sticker pack for unexpected days off.
@@ -544,7 +554,7 @@ class ProjectView {
 
   closeProject() {
     const specialClasses = [
-      'mindplug-project', 'music-zine-project', 'calendar-project', 'terracotta-project', 'vintage-project',
+      'mindplug-project', 'music-zine-project', 'event-posters-project', 'berlin-zine-project', 'bookbinding-zine-project', 'calendar-project', 'terracotta-project', 'vintage-project',
       'someone-baked-project', 'abc-zine-project', 'air-payment-project', 'pho-bo-project', 'plantae-project', 'card-game-project', 'artlebedev-project', 'sword-project', 'eventforme-project'
     ];
 
@@ -615,11 +625,68 @@ class ProjectView {
     ]);
 
     this.updateMorePhotosText(elements.morePhotos, '6 more photos');
-    elements.projectTextBlock.style.display = 'none';
-    elements.bottomContainer.style.display = 'none';
+    elements.projectTextBlock.style.display = 'block';
+    elements.bottomContainer.style.display = 'block';
 
     this.repositionButtons(elements.projectWrapper, elements.morePhotos, elements.projectGoBack, 595, 627);
     this.adaptMusicZineForMobile(elements);
+  }
+
+  setupPhotoZineProject(className, baseName, totalPhotos, description) {
+    this.projectContent.classList.add(className);
+    const elements = this.getProjectElements();
+    this.saveOriginalState(elements);
+
+    this.updateLargeImage(elements.largeImgContainer, `assets/images/${baseName}_1.jpg`, `${description} main photo`);
+    this.updateSmallImages(elements.leftColumn, [
+      { src: `assets/images/${baseName}_2.jpg`, alt: `${description} detail 1` },
+      { src: `assets/images/${baseName}_3.jpg`, alt: `${description} detail 2` }
+    ]);
+    this.updateMorePhotosText(elements.morePhotos, `${totalPhotos - 3} more photos`);
+    elements.projectTextBlock.style.display = 'none';
+    elements.bottomContainer.style.display = 'none';
+    this.repositionButtons(elements.projectWrapper, elements.morePhotos, elements.projectGoBack, 595, 627);
+    this.adaptMusicZineForMobile(elements);
+  }
+
+  setupEventPostersProject() {
+    this.projectContent.classList.add('event-posters-project');
+    const elements = this.getProjectElements();
+    this.saveOriginalState(elements);
+
+    elements.leftColumn.innerHTML = '';
+    elements.leftColumn.style.display = 'none';
+    this.updateLargeImage(elements.largeImgContainer, 'assets/images/eposters_1.jpg', 'Event posters main photo');
+    elements.largeImgContainer.style.gridColumn = '1 / span 3';
+    elements.largeImgContainer.style.width = '977px';
+    elements.largeImgContainer.style.height = '595px';
+    this.updateMorePhotosText(elements.morePhotos, '4 more photos');
+    elements.projectTextBlock.style.display = 'none';
+    elements.bottomContainer.style.display = 'none';
+    this.repositionButtons(elements.projectWrapper, elements.morePhotos, elements.projectGoBack, 595, 627);
+    this.adaptForMobile(elements.largeImgContainer, 'event-posters');
+  }
+
+  setupBookbindingZineProject() {
+    this.setupPhotoZineProject('bookbinding-zine-project', 'bbzine', 7, 'Bookbinding zine');
+  }
+
+  setupBerlinZineProject() {
+    this.projectContent.classList.add('berlin-zine-project');
+    const elements = this.getProjectElements();
+    this.saveOriginalState(elements);
+
+    const videoContainer = this.createVideoContainer('assets/images/berlin_mp4.mp4', 'Berlin zine video');
+    elements.leftColumn.innerHTML = '';
+    elements.leftColumn.style.gridColumn = '1 / span 3';
+    elements.leftColumn.style.width = '977px';
+    elements.leftColumn.style.height = '595px';
+    elements.leftColumn.appendChild(videoContainer);
+    elements.largeImgContainer.style.display = 'none';
+    if (elements.morePhotos) elements.morePhotos.style.display = 'none';
+    elements.projectTextBlock.style.display = 'block';
+    elements.bottomContainer.style.display = 'block';
+    this.adaptForMobile(elements.leftColumn, 'berlin-zine');
   }
 
   setupCalendarProject() {
@@ -851,7 +918,7 @@ class ProjectView {
 
   setupRegularProject() {
     const specialClasses = [
-      'someone-baked-project', 'mindplug-project', 'music-zine-project', 'calendar-project',
+      'someone-baked-project', 'mindplug-project', 'music-zine-project', 'event-posters-project', 'berlin-zine-project', 'bookbinding-zine-project', 'calendar-project',
       'terracotta-project', 'abc-zine-project', 'air-payment-project', 'pho-bo-project', 'plantae-project',
       'vintage-project', 'card-game-project', 'artlebedev-project'
     ];
@@ -864,6 +931,8 @@ class ProjectView {
     }
 
     if (elements.bottomContainer) elements.bottomContainer.style.cssText = '';
+    if (elements.leftColumn) elements.leftColumn.style.cssText = '';
+    if (elements.largeImgContainer) elements.largeImgContainer.style.cssText = '';
     if (elements.projectTextBlock && elements.projectTextBlock.dataset.originalDisplay) {
       elements.projectTextBlock.style.display = elements.projectTextBlock.dataset.originalDisplay;
     }
@@ -1004,7 +1073,7 @@ class ProjectView {
   updateProjectData(imageSrc, title) {
     const projectText = document.querySelector('.project-text-block p');
 
-    if (this.projectTexts[title]) {
+    if (Object.prototype.hasOwnProperty.call(this.projectTexts, title)) {
       if (projectText) {
         projectText.innerHTML = this.projectTexts[title];
       }
@@ -1145,6 +1214,12 @@ class SimpleGallery {
       case 'music-zine':
         this.collectMusicZineImages();
         break;
+      case 'event-posters':
+        this.images = ['assets/images/eposters_1.jpg','assets/images/eposters_2.jpg','assets/images/eposters_3.jpg','assets/images/eposters_4.jpg','assets/images/eposters_5.jpg'];
+        break;
+      case 'bookbinding-zine':
+        this.images = Array.from({length: 7}, (_, i) => `assets/images/bbzine_${i + 1}.jpg`);
+        break;
       case 'someone-baked':
         this.collectSomeoneBakedImages();
         break;
@@ -1177,6 +1252,8 @@ class SimpleGallery {
     if (projectContent.classList.contains('calendar-project')) return 'calendar';
     if (projectContent.classList.contains('sword-project')) return 'sword';
     if (projectContent.classList.contains('music-zine-project')) return 'music-zine';
+    if (projectContent.classList.contains('event-posters-project')) return 'event-posters';
+    if (projectContent.classList.contains('bookbinding-zine-project')) return 'bookbinding-zine';
     if (projectContent.classList.contains('someone-baked-project')) return 'someone-baked';
     if (projectContent.classList.contains('abc-zine-project')) return 'abc-zine';
     if (projectContent.classList.contains('air-payment-project')) return 'air-payment';
@@ -1185,7 +1262,7 @@ class SimpleGallery {
     if (projectContent.classList.contains('card-game-project')) return 'card-game';
 
     const disabledProjects = [
-      'mindplug-project', 'terracotta-project', 'vintage-project', 'eventforme-project',
+      'mindplug-project', 'berlin-zine-project', 'terracotta-project', 'vintage-project', 'eventforme-project',
       'artlebedev-project'
     ];
 
@@ -1231,6 +1308,7 @@ class SimpleGallery {
     for (let i = 4; i <= 9; i++) {
       this.images.push(`assets/images/zine_${i}.jpg`);
     }
+    this.images = this.images.slice(0, 9);
 
     console.log('Total Music Zine images:', this.images.length);
   }
