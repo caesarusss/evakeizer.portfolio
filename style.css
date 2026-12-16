@@ -1762,3 +1762,10 @@ a:hover, a:active {
   object-fit: cover;
   display: block;
 }
+
+
+/* Temporary visibility settings: content remains in the source. */
+.commerce-section,
+.temporarily-hidden {
+  display: none !important;
+}
