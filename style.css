@@ -1762,10 +1762,3 @@ a:hover, a:active {
   object-fit: cover;
   display: block;
 }
-
-
-/* Temporary hidden content: markup and project assets are intentionally preserved. */
-.commerce-section,
-.card.temporarily-hidden {
-  display: none !important;
-}
