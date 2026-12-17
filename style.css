@@ -2312,3 +2312,58 @@ body.project-open .content {
   .project-content .project-text-block { flex: 1 1 auto !important; width: auto !important; }
   .project-content .project-go-back { flex: 0 0 auto !important; align-self: flex-start !important; margin-left: auto !important; }
 }
+
+
+/* Final responsive alignment: the footer shares the exact width of the project media wrapper. */
+.project-content .project-wrapper {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.project-content .project-bottom-container {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) max-content !important;
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  column-gap: 16px !important;
+  align-items: start !important;
+  justify-content: stretch !important;
+}
+.project-content .project-text-block {
+  grid-column: 1 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: auto !important;
+}
+.project-content .project-go-back {
+  grid-column: 2 !important;
+  justify-self: end !important;
+  align-self: start !important;
+  flex: none !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  min-width: max-content !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: static !important;
+  box-sizing: border-box !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
+@media (max-width: 767px) {
+  .project-content .project-bottom-container {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) max-content !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    column-gap: 12px !important;
+  }
+  .project-content .project-go-back {
+    grid-column: 2 !important;
+    justify-self: end !important;
+    align-self: start !important;
+    margin: 0 !important;
+  }
+}
