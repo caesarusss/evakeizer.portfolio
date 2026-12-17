@@ -2249,3 +2249,22 @@ body.project-open .content {
   .project-content.berlin-zine-project .project-left-column { width: 100% !important; height: auto !important; aspect-ratio: 977 / 595; }
   .project-content.event-posters-project .project-left-column { width: 100% !important; }
 }
+
+
+/* Final correction: keep the project footer grid within the media container. */
+.project-content .project-bottom-container {
+  grid-template-columns: minmax(0, 730px) minmax(0, 1fr) !important;
+  column-gap: 12px !important;
+  width: 977px !important; max-width: 100% !important; box-sizing: border-box !important;
+}
+.project-content .project-go-back {
+  grid-column: 2 !important; justify-self: end !important; align-self: start !important;
+  width: max-content !important; max-width: 100% !important; margin: 0 !important;
+  position: static !important; box-sizing: border-box !important;
+}
+@media (max-width: 1379px) { .project-content .project-bottom-container { grid-template-columns: minmax(0, 600px) minmax(0, 1fr) !important; width: 812px !important; } }
+@media (max-width: 1023px) { .project-content .project-bottom-container { grid-template-columns: minmax(0, 500px) minmax(0, 1fr) !important; width: 692px !important; } }
+@media (max-width: 767px) {
+  .project-content .project-bottom-container { display: flex !important; flex-direction: column !important; width: 100% !important; max-width: 100% !important; gap: 15px !important; }
+  .project-content .project-go-back { align-self: flex-end !important; margin: 0 !important; width: max-content !important; }
+}
