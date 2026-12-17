@@ -35,9 +35,9 @@
     const data = projects[name];
     if (!data || !panel) return;
     panel.className = `project-content active ${data.className || ''}`;
-    const leftMedia = (data.small || [])
-      .map((file, index) => `<div class="project-small-img">${img(file, `${name} detail ${index + 1}`)}</div>`)
-      .join('');
+    const leftMedia = data.type === 'video'
+      ? (data.small || []).map((f,i)=>`<div class="project-small-img">${img(f, `${name} detail ${i+1}`)}</div>`).join('')
+      : (data.small || []).map((f,i)=>`<div class="project-small-img">${img(f, `${name} detail ${i+1}`)}</div>`).join('');
     const large = data.type === 'video'
       ? `<video autoplay muted loop playsinline><source src="${A}${data.video}" type="video/mp4"></video>`
       : img(data.large, `${name} main image`);

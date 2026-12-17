@@ -162,6 +162,845 @@ body {
   flex-shrink: 0;
 }
 
+/* Стили для проекта - ОСНОВНАЯ ВЕРСИЯ (1512px) */
+.project-content {
+  display: none;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: calc((100% - 40px) * 8 / 12); /* 8 колонок = 235 + 12 + 730 = 977px */
+  height: calc(100vh - 40px);
+  background: white;
+  z-index: 10;
+}
+
+.project-content.active {
+  display: block;
+}
+
+/* Скрываем контент когда проект активен */
+.project-content.active ~ .content {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Контейнер для текста и кнопки */
+.project-bottom-container {
+  grid-column: 1 / span 3;
+  grid-row: 2;
+  display: grid;
+  /* Текст занимает 730px, кнопка в оставшемся пространстве справа */
+  grid-template-columns: 730px 1fr;
+  align-items: start; /* Оба элемента начинаются сверху */
+  margin-top: 32px; /* Расстояние от контента с картинками */
+}
+
+/* Автоматическая высота для текстового блока */
+.project-text-block {
+  grid-column: 1;
+  width: 730px;
+  max-height: none; /* Убираем фиксированную высоту */
+  overflow-y: visible; /* Убираем скролл */
+  overflow-x: hidden;
+  scrollbar-width: none;
+  display: block; /* Меняем flex на block */
+}
+
+/* Обертка проекта */
+.project-wrapper {
+  display: grid;
+  grid-template-columns: 235px 12px 730px;
+  grid-template-rows: auto auto; /* Автоматические строки вместо фиксированных */
+  height: auto; /* Автоматическая высота */
+  align-content: start; /* Выравниваем элементы по верху */
+  justify-content: end;
+  gap: 0; /* Убираем промежутки между строками */
+}
+
+.project-go-back {
+  grid-column: 2;
+  width: 87px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0;
+  justify-self: right;
+}
+
+/* Скрываем скроллбар */
+.project-text-block::-webkit-scrollbar {
+  width: 0;
+  background: transparent;
+}
+
+.project-text-block p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 23px;
+  letter-spacing: -0.04em;
+  width: 100%;
+}
+
+.back-dot {
+  width: 16px;
+  height: 16px;
+  background: black;
+  border-radius: 50%;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.back-text {
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  line-height: 22px; /* Высота текста кнопки */
+  white-space: nowrap;
+}
+
+/* Левая колонка - маленькие изображения */
+.project-left-column {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-self: start; /* Прижимаем к верху */
+}
+
+.project-small-img {
+  width: 235px;
+  height: 292px;
+  overflow: hidden;
+}
+
+.project-small-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.more-photos {
+  display: inline-block;
+  margin-top: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: black;
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  transition: opacity 0.2s ease;
+}
+
+.more-photos:hover {
+  opacity: 0.7;
+}
+
+/* Большое изображение */
+.project-large-img {
+  grid-column: 3;
+  grid-row: 1;
+  width: 730px;
+  height: 595px;
+  overflow: hidden;
+  align-self: start; /* Прижимаем к верху */
+}
+
+.project-large-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ============ 1380px ============ */
+@media (max-width: 1379px) {
+  body {
+    font-size: 16px;
+    line-height: 20px;
+  }
+  
+  .project-content {
+    top: 15px;
+    right: 15px;
+    width: calc((100% - 30px) * 8 / 12);
+    height: calc(100vh - 30px);
+  }
+  
+  .project-wrapper {
+    grid-template-columns: 200px 12px 600px;
+  }
+  
+  .project-large-img {
+    width: 600px;
+    height: 490px;
+  }
+  
+  .project-small-img {
+    width: 200px;
+    height: 248px;
+  }
+  
+  .project-text-block {
+    width: 600px;
+    max-height: 180px;
+  }
+  
+  .project-text-block p {
+    font-size: 16px;
+    line-height: 20px;
+  }
+  
+  .back-dot {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .project-go-back,
+  .back-text,
+  .more-photos {
+    font-size: 16px;
+    line-height: 20px;
+  }
+  
+  .back-text {
+    line-height: 20px;
+  }
+}
+
+/* ============ 1024px ============ */
+@media (max-width: 1023px) {
+  body {
+    font-size: 14px;
+  }
+  
+  .project-content {
+    top: 12px;
+    right: 12px;
+    width: calc((100% - 24px) * 8 / 12);
+    height: calc(100vh - 24px);
+  }
+  
+  .project-wrapper {
+    grid-template-columns: 180px 12px 500px;
+  }
+  
+  .project-large-img {
+    width: 500px;
+    height: 408px;
+    padding-top: calc(108px * 0.69); /* 69% от 108px ≈ 75px */
+  }
+  
+  .project-small-img {
+    width: 180px;
+    height: 223px;
+  }
+  
+  .project-text-block {
+    width: 500px;
+    max-height: 160px;
+  }
+  
+  .project-text-block p {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  
+  /* Пропорциональный отступ сверху */
+  .project-left-column {
+    padding-top: calc(108px * 0.69); /* 69% от 108px ≈ 75px */
+  }
+  
+  .project-go-back,
+  .back-text,
+  .more-photos,
+  .project-text-block p {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  
+  .back-text {
+    line-height: 18px;
+  }
+}
+
+/* ============ 768px ============ */
+@media (max-width: 767px) {
+  body {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  
+  .project-content {
+    position: static;
+    width: 100%;
+    height: auto;
+    min-height: 50vh;
+    margin-top: 20px;
+  }
+  
+  .project-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .project-left-column {
+    order: 1;
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 0; /* На мобильных убираем фиксированный отступ */
+    margin-bottom: 15px;
+  }
+  
+  .project-small-img {
+    width: calc(50% - 6px); /* Учитываем gap 12px */
+    height: 200px;
+  }
+  
+  .project-large-img {
+    order: 2;
+    width: 100%;
+    height: 300px;
+    padding-top: 0; /* На мобильных убираем фиксированный отступ */
+    margin-bottom: 15px;
+  }
+  
+  .more-photos {
+    order: 3;
+    width: 100%;
+    margin-top: 5px;
+  }
+  
+  .project-text-block {
+    order: 4;
+    width: 100%;
+    max-height: none;
+    height: auto;
+    padding-right: 0;
+    margin-top: 15px;
+    position: relative;
+    display: block;
+  }
+  
+  .project-text-block p {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  
+  .project-go-back {
+    order: 5;
+    position: static;
+    width: 87px;
+    height: 22px;
+    margin-top: 15px;
+    margin-bottom: 10px;
+  }
+  
+  .project-go-back,
+  .back-text,
+  .more-photos {
+    font-size: 14px;
+  }
+  
+  .back-text {
+    line-height: 18px;
+  }
+}
+
+/* ============ 428px ============ */
+@media (max-width: 428px) {
+  body {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  
+  .project-content {
+    height: auto;
+    margin-top: 15px;
+  }
+  
+  .project-large-img {
+    height: 250px;
+  }
+  
+  .project-small-img {
+    height: 150px;
+  }
+  
+  .project-go-back,
+  .back-text,
+  .more-photos {
+    font-size: 14px;
+  }
+
+    .project-text-block {
+    height: auto;
+  }
+  
+  .project-text-block p {
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
+/* Стили для mindplug проекта - одна большая гифка 977x595 */
+.project-content.mindplug-project .project-left-column {
+  grid-column: 1 / span 3 !important;
+  width: 977px !important;
+  height: 595px !important;
+  overflow: hidden;
+  margin-bottom: 0; /* Убираем отступ снизу */
+}
+
+/* Добавляем отступ только для mindplug текстового блока */
+.project-content.mindplug-project .project-bottom-container {
+  margin-top: 32px; /* Сохраняем отступ */
+}
+
+.project-content.mindplug-project .project-left-column video,
+.project-content.mindplug-project .project-left-column img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Скрываем элементы для mindplug */
+.project-content.mindplug-project .project-large-img,
+.project-content.mindplug-project .more-photos {
+  display: none !important;
+}
+
+/* Адаптивность */
+@media (max-width: 1379px) {
+  .project-content.mindplug-project .project-left-column {
+    width: 842px !important; /* 200 + 12 + 600 */
+    height: 490px !important;
+  }
+  .project-content.mindplug-project .project-bottom-container {
+    margin-top: 32px;
+  }
+}
+
+
+@media (max-width: 1023px) {
+  .project-content.mindplug-project .project-left-column {
+    width: 692px !important; /* 180 + 12 + 500 */
+    height: 408px !important;
+  }
+  .project-content.mindplug-project .project-bottom-container {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .project-content.mindplug-project .project-left-column {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 977 / 595;
+    grid-column: 1 !important;
+  }
+  .project-content.mindplug-project .project-bottom-container {
+    margin-top: 16px;
+  }
+}
+
+/* Стили для проекта Calendar - структура как у music zine с видео */
+.project-content.calendar-project .project-bottom-container {
+  display: none !important; /* Скрываем нижний контейнер */
+}
+
+/* Кнопка "4 more photos" для calendar - позиционируем отдельно */
+.project-content.calendar-project .more-photos {
+  position: absolute;
+  left: 0;
+  top: 595px; /* Под видео */
+  margin-top: 32px; /* Отступ от видео */
+  font-size: 18px;
+  letter-spacing: -0.04em;
+  z-index: 2;
+}
+
+/* Кнопка "go back" для calendar - позиционируем отдельно */
+.project-content.calendar-project .project-go-back {
+  position: absolute;
+  left: 247px; /* 235px + 12px - начало видео */
+  top: 607px; /* 595px + 32px + 12px */
+  margin-top: 0;
+  z-index: 2;
+}
+
+/* Левая колонка с 2 маленькими фото */
+.project-content.calendar-project .project-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 595px; /* Такая же высота как у видео */
+}
+
+.project-content.calendar-project .project-small-img {
+  width: 235px;
+  height: 292px; /* Стандартная высота как в других проектах */
+  overflow: hidden;
+}
+
+/* Адаптивность для Calendar */
+
+@media (max-width: 1379px) {
+  .project-content.calendar-project .project-left-column {
+    height: 490px;
+  }
+  
+  .project-content.calendar-project .project-small-img {
+    width: 200px;
+    height: 248px; /* Стандартная высота для адаптивного */
+  }
+}
+
+@media (max-width: 1023px) {
+  .project-content.calendar-project .project-left-column {
+    height: 408px;
+  }
+  
+  .project-content.calendar-project .project-small-img {
+    width: 180px;
+    height: 223px; /* Стандартная высота для адаптивного */
+  }
+}
+
+@media (max-width: 767px) {
+  .project-content.calendar-project .project-left-column {
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .project-content.calendar-project .project-small-img {
+    width: calc(50% - 6px); /* 2 фото в ряд на мобильных */
+    height: 200px;
+  }
+}
+
+/* Стили для проекта Terracotta - структура как у mindplug */
+.project-content.terracotta-project .project-left-column,
+.project-content.artlebedev-project .project-left-column {
+  grid-column: 1 / span 3 !important;
+  width: 977px !important;
+  height: 595px !important;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+/* Добавляем отступ для terracotta текстового блока */
+.project-content.terracotta-project .project-bottom-container,
+.project-content.artlebedev-project .project-bottom-container {
+  margin-top: 32px;
+}
+
+.project-content.terracotta-project .project-left-column video,
+.project-content.terracotta-project .project-left-column img,
+.project-content.artlebedev-project .project-left-column img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Скрываем элементы для terracotta */
+.project-content.terracotta-project .project-large-img,
+.project-content.terracotta-project .more-photos,
+.project-content.artlebedev-project .project-large-img,
+.project-content.artlebedev-project .more-photos {
+  display: none !important;
+}
+
+/* Адаптивность для Terracotta */
+@media (max-width: 1379px) {
+  .project-content.terracotta-project .project-left-column,
+  .project-content.artlebedev-project .project-left-column {
+    width: 842px !important;
+    height: 490px !important;
+  }
+  .project-content.terracotta-project .project-bottom-container,
+  .project-content.artlebedev-project .project-bottom-container {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .project-content.terracotta-project .project-left-column,
+  .project-content.artlebedev-project .project-left-column {
+    width: 692px !important;
+    height: 408px !important;
+  }
+  .project-content.terracotta-project .project-bottom-container,
+  .project-content.artlebedev-project .project-bottom-container {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .project-content.terracotta-project .project-left-column,
+  .project-content.artlebedev-project .project-left-column {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 977 / 595;
+    grid-column: 1 !important;
+  }
+  .project-content.terracotta-project .project-bottom-container,
+  .project-content.artlebedev-project .project-bottom-container {
+    margin-top: 16px;
+  }
+}
+
+/* Стили для проекта Music Zine - классическая структура */
+.project-content.music-zine-project .project-text-block {
+  display: none !important; /* Скрываем текстовый блок */
+}
+
+/* Нижний контейнер для music zine */
+.project-content.music-zine-project .project-bottom-container {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  margin-top: 32px;
+  grid-template-columns: 1fr !important; /* Переопределяем grid */
+}
+
+/* Кнопка "5 more photos" для music zine */
+.project-content.music-zine-project .more-photos {
+  order: 1;
+  align-self: flex-start;
+  margin-top: 0;
+  font-size: 18px;
+  letter-spacing: -0.04em;
+}
+
+/* Кнопка "go back" для music zine */
+.project-content.music-zine-project .project-go-back {
+  order: 2;
+  align-self: flex-start;
+  justify-self: flex-start;
+  width: auto;
+}
+
+/* Адаптивность для Music Zine */
+
+@media (max-width: 1379px) {
+  .project-content.music-zine-project .project-bottom-container {
+    margin-top: 32px;
+    gap: 18px;
+  }
+  
+  .project-content.music-zine-project .more-photos {
+    font-size: 16px;
+  }
+  
+  .project-content.music-zine-project .back-text {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .project-content.music-zine-project .project-bottom-container {
+    margin-top: 24px;
+    gap: 16px;
+  }
+  
+  .project-content.music-zine-project .more-photos {
+    font-size: 14px;
+  }
+  
+  .project-content.music-zine-project .back-text {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .project-content.music-zine-project .project-bottom-container {
+    display: flex !important;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  
+  .project-content.music-zine-project .more-photos {
+    order: 1;
+    align-self: flex-start;
+  }
+  
+  .project-content.music-zine-project .project-go-back {
+    order: 2;
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 428px) {
+  .project-content.music-zine-project .project-bottom-container {
+    margin-top: 16px;
+    gap: 12px;
+  }
+}
+
+/* Стили для проекта Vintage - структура как у mindplug */
+.project-content.vintage-project .project-left-column {
+  grid-column: 1 / span 3 !important;
+  width: 977px !important;
+  height: 595px !important;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+/* Добавляем отступ только для vintage текстового блока */
+.project-content.vintage-project .project-bottom-container {
+  margin-top: 32px; /* Сохраняем отступ */
+}
+
+.project-content.vintage-project .project-left-column img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Скрываем элементы для vintage */
+.project-content.vintage-project .project-large-img,
+.project-content.vintage-project .more-photos {
+  display: none !important;
+}
+
+/* Адаптивность для Vintage */
+@media (max-width: 1379px) {
+  .project-content.vintage-project .project-left-column {
+    width: 842px !important; /* 200 + 12 + 600 */
+    height: 490px !important;
+  }
+  .project-content.vintage-project .project-bottom-container {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .project-content.vintage-project .project-left-column {
+    width: 692px !important; /* 180 + 12 + 500 */
+    height: 408px !important;
+  }
+  .project-content.vintage-project .project-bottom-container {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .project-content.vintage-project .project-left-column {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 977 / 595;
+    grid-column: 1 !important;
+  }
+  .project-content.vintage-project .project-bottom-container {
+    margin-top: 16px;
+  }
+}
+
+/* Минималистичная галерея - исправленная версия */
+.gallery-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 1000;
+  display: none;
+  cursor: pointer;
+}
+
+.gallery-overlay.active {
+  display: block;
+}
+
+.gallery-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* Важно: контент не перехватывает клики */
+}
+
+.gallery-content img {
+  max-width: 90%;
+  max-height: 80%;
+  object-fit: contain;
+  pointer-events: none; /* Изображение не кликабельно */
+}
+
+.gallery-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Навигация не перехватывает клики на фон */
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  pointer-events: all; /* Но стрелки кликабельны */
+  opacity: 0.3;
+  transition: opacity 0.2s ease;
+  padding: 30px;
+  z-index: 1001;
+}
+
+.gallery-arrow:hover {
+  opacity: 1;
+}
+
+.gallery-arrow.prev {
+  left: 0;
+}
+
+.gallery-arrow.next {
+  right: 0;
+}
+
+.gallery-counter {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+/* Отключаем кастомный курсор в галерее */
+.gallery-overlay.active ~ .custom-cursor {
+  display: none !important;
+}
 
 
 .custom-cursor {
@@ -561,7 +1400,6 @@ body {
   }
 }
 
-
 /* полька дот */
 
 .preloader {
@@ -926,8 +1764,507 @@ a:hover, a:active {
 }
 
 
+/* Added photo-zine projects */
+.project-content.music-zine-project .project-text-block,
+.project-content.event-posters-project .project-text-block,
+.project-content.bookbinding-zine-project .project-text-block {
+  display: block !important;
+}
+.project-content.music-zine-project .project-bottom-container,
+.project-content.event-posters-project .project-bottom-container,
+.project-content.bookbinding-zine-project .project-bottom-container {
+  display: block !important;
+  margin-top: 32px;
+}
+.project-content.music-zine-project .project-text-block,
+.project-content.event-posters-project .project-text-block,
+.project-content.bookbinding-zine-project .project-text-block {
+  width: 730px;
+  max-height: 180px;
+  overflow: auto;
+}
+.project-content.event-posters-project .project-left-column,
+.project-content.bookbinding-zine-project .project-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.project-content.event-posters-project .project-go-back,
+.project-content.bookbinding-zine-project .project-go-back {
+  z-index: 2;
+}
+.project-content.berlin-zine-project .project-left-column {
+  grid-column: 1 / span 3 !important;
+  width: 977px !important;
+  height: 595px !important;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+.project-content.berlin-zine-project .project-left-column video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.project-content.berlin-zine-project .project-large-img,
+.project-content.berlin-zine-project .more-photos {
+  display: none !important;
+}
+.project-content.berlin-zine-project .project-bottom-container {
+  margin-top: 32px;
+}
+@media (max-width: 1379px) {
+  .project-content.berlin-zine-project .project-left-column {
+    width: 842px !important;
+    height: 490px !important;
+  }
+}
+@media (max-width: 1023px) {
+  .project-content.berlin-zine-project .project-left-column {
+    width: 692px !important;
+    height: 408px !important;
+  }
+}
+@media (max-width: 767px) {
+  .project-content.berlin-zine-project .project-left-column {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 977 / 595;
+    grid-column: 1 !important;
+  }
+  .project-content.music-zine-project .project-text-block,
+  .project-content.event-posters-project .project-text-block,
+  .project-content.bookbinding-zine-project .project-text-block {
+    width: 100%;
+    max-height: none;
+  }
+}
 
-/* Prevent horizontal page overflow without changing the portfolio layout. */
-html, body { max-width: 100%; overflow-x: hidden; }
-.content { overflow-x: hidden; }
+/* Event posters and bookbinding zine have no description text yet. */
+.project-content.event-posters-project .project-text-block,
+.project-content.bookbinding-zine-project .project-text-block,
+.project-content.event-posters-project .project-bottom-container,
+.project-content.bookbinding-zine-project .project-bottom-container {
+  display: none !important;
+}
+
+/* Event posters: one large lead image, with four additional images in the gallery. */
+.project-content.event-posters-project .project-left-column {
+  display: none !important;
+}
+.project-content.event-posters-project .project-large-img {
+  grid-column: 1 / span 3 !important;
+  width: 977px !important;
+  height: 595px !important;
+}
+@media (max-width: 1379px) {
+  .project-content.event-posters-project .project-large-img {
+    width: 842px !important;
+    height: 490px !important;
+  }
+}
+@media (max-width: 1023px) {
+  .project-content.event-posters-project .project-large-img {
+    width: 692px !important;
+    height: 408px !important;
+  }
+}
+@media (max-width: 767px) {
+  .project-content.event-posters-project .project-large-img {
+    grid-column: 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 977 / 595;
+  }
+}
+
+
+/* Final project layout fixes */
 body { text-transform: lowercase; }
+.project-content { overflow-y: auto; }
+.project-content .project-wrapper {
+  display: grid !important;
+  grid-template-columns: 235px 12px 730px !important;
+  grid-template-rows: auto auto !important;
+  width: 977px;
+  height: auto;
+  justify-content: end;
+  align-content: start;
+  gap: 0 !important;
+}
+.project-content .project-left-column {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+  width: 235px !important;
+  height: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible;
+}
+.project-content .project-small-img {
+  width: 235px !important;
+  height: 292px !important;
+  flex: 0 0 292px;
+}
+.project-content .project-large-img {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  width: 730px !important;
+  height: 595px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.project-content .project-large-img img,
+.project-content .project-large-img video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.project-content .project-bottom-container {
+  grid-column: 1 / span 3 !important;
+  grid-row: 2 !important;
+  display: grid !important;
+  grid-template-columns: 730px 235px !important;
+  column-gap: 12px !important;
+  align-items: start !important;
+  width: 977px;
+  margin-top: 32px !important;
+  padding: 0 !important;
+}
+.project-content .project-text-block {
+  display: block !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  width: 730px !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.project-content .project-text-block p {
+  width: 100%;
+  margin: 0;
+}
+.project-content .project-go-back {
+  display: flex !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: start !important;
+  align-self: start !important;
+  width: auto !important;
+  height: 22px;
+  margin: 0 !important;
+  position: static !important;
+}
+.project-content .more-photos {
+  display: inline-block !important;
+  position: static !important;
+  margin: 0 !important;
+  width: auto !important;
+  order: 3;
+}
+.project-content .wide-media {
+  grid-column: 1 / span 3 !important;
+  grid-row: 1 !important;
+  width: 977px !important;
+  height: 595px !important;
+  overflow: hidden;
+}
+.project-content .wide-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.project-content.mindplug-project .project-bottom-container,
+.project-content.berlin-zine-project .project-bottom-container {
+  margin-top: 32px !important;
+}
+.project-content.mindplug-project .project-large-img,
+.project-content.berlin-zine-project .project-large-img {
+  display: none !important;
+}
+.project-content .project-go-back,
+.project-content .back-text,
+.project-content .more-photos {
+  text-transform: lowercase;
+}
+body.project-open .content {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.gallery-overlay { text-transform: lowercase; }
+
+@media (max-width: 1379px) {
+  .project-content .project-wrapper {
+    grid-template-columns: 200px 12px 600px !important;
+    width: 812px;
+  }
+  .project-content .project-left-column { width: 200px !important; }
+  .project-content .project-small-img { width: 200px !important; height: 248px !important; flex-basis: 248px; }
+  .project-content .project-large-img { width: 600px !important; height: 490px !important; }
+  .project-content .project-bottom-container {
+    width: 812px;
+    grid-template-columns: 600px 200px !important;
+  }
+  .project-content .project-text-block { width: 600px !important; }
+  .project-content .wide-media { width: 812px !important; height: 490px !important; }
+}
+@media (max-width: 1023px) {
+  .project-content .project-wrapper {
+    grid-template-columns: 180px 12px 500px !important;
+    width: 692px;
+  }
+  .project-content .project-left-column { width: 180px !important; }
+  .project-content .project-small-img { width: 180px !important; height: 223px !important; flex-basis: 223px; }
+  .project-content .project-large-img { width: 500px !important; height: 408px !important; }
+  .project-content .project-bottom-container {
+    width: 692px;
+    grid-template-columns: 500px 180px !important;
+  }
+  .project-content .project-text-block { width: 500px !important; }
+  .project-content .wide-media { width: 692px !important; height: 408px !important; }
+}
+@media (max-width: 767px) {
+  .project-content { position: static; width: 100%; height: auto; }
+  .project-content .project-wrapper {
+    display: flex !important;
+    flex-direction: column;
+    width: 100%;
+    gap: 0 !important;
+  }
+  .project-content .project-left-column {
+    width: 100% !important;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px !important;
+  }
+  .project-content .project-small-img {
+    width: calc(50% - 6px) !important;
+    height: 200px !important;
+    flex: 0 0 calc(50% - 6px);
+  }
+  .project-content .project-large-img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 977 / 595;
+    margin-bottom: 15px !important;
+  }
+  .project-content .project-bottom-container {
+    display: flex !important;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px !important;
+    margin-top: 0 !important;
+  }
+  .project-content .project-text-block { width: 100% !important; }
+  .project-content .wide-media {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 977 / 595;
+  }
+}
+
+
+/* Unified project layout: one shared footer row for every project. */
+.project-content .project-wrapper {
+  display: grid !important;
+  grid-template-columns: 235px 12px 730px !important;
+  grid-template-rows: auto auto !important;
+  width: 977px !important;
+  height: auto !important;
+  justify-content: end !important;
+  align-content: start !important;
+  gap: 0 !important;
+}
+.project-content .project-left-column {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  width: 235px !important;
+  height: auto !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.project-content .project-small-img {
+  display: block !important;
+  width: 235px !important;
+  height: 292px !important;
+  flex: 0 0 292px !important;
+  overflow: hidden !important;
+}
+.project-content .project-large-img {
+  display: block !important;
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  width: 730px !important;
+  height: 595px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+.project-content .project-large-img img,
+.project-content .project-large-img video,
+.project-content .project-left-column video {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+.project-content .project-bottom-container {
+  display: grid !important;
+  grid-column: 1 / span 3 !important;
+  grid-row: 2 !important;
+  grid-template-columns: minmax(0, 730px) 235px !important;
+  column-gap: 12px !important;
+  align-items: start !important;
+  width: 977px !important;
+  margin: 32px 0 0 !important;
+  padding: 0 !important;
+}
+.project-content .project-text-block {
+  display: block !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  width: 730px !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.project-content .project-text-block p { width: 100%; margin: 0; }
+.project-content .project-go-back {
+  display: flex !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  align-self: start !important;
+  width: auto !important;
+  height: 22px !important;
+  margin: 0 !important;
+  position: static !important;
+  cursor: pointer;
+}
+.project-content .more-photos {
+  display: inline-block !important;
+  position: static !important;
+  width: auto !important;
+  margin: 0 !important;
+}
+
+/* Full-width video projects use the same aligned footer as image projects. */
+.project-content.mindplug-project .project-left-column,
+.project-content.berlin-zine-project .project-left-column {
+  grid-column: 1 / span 3 !important;
+  width: 977px !important;
+  height: 595px !important;
+  overflow: hidden !important;
+}
+.project-content.mindplug-project .project-large-img,
+.project-content.berlin-zine-project .project-large-img,
+.project-content.mindplug-project .more-photos,
+.project-content.berlin-zine-project .more-photos { display: none !important; }
+
+/* Calendar keeps its two detail images and video, but no longer hides its footer. */
+.project-content.calendar-project .project-bottom-container {
+  display: grid !important;
+  position: static !important;
+  margin-top: 32px !important;
+}
+.project-content.calendar-project .more-photos {
+  position: static !important;
+  margin: 0 !important;
+}
+.project-content.calendar-project .project-go-back {
+  position: static !important;
+  left: auto !important;
+  top: auto !important;
+  justify-self: end !important;
+}
+.project-content.calendar-project .project-left-column {
+  height: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Restore the intended two-column + gallery structure for event posters. */
+.project-content.event-posters-project .project-left-column {
+  display: flex !important;
+  grid-column: 1 !important;
+  width: 235px !important;
+  height: auto !important;
+}
+.project-content.event-posters-project .project-large-img {
+  display: block !important;
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  width: 730px !important;
+  height: 595px !important;
+}
+.project-content.event-posters-project .project-bottom-container,
+.project-content.bookbinding-zine-project .project-bottom-container {
+  display: grid !important;
+}
+
+@media (max-width: 1379px) {
+  .project-content .project-wrapper { grid-template-columns: 200px 12px 600px !important; width: 812px !important; }
+  .project-content .project-left-column { width: 200px !important; }
+  .project-content .project-small-img { width: 200px !important; height: 248px !important; flex-basis: 248px !important; }
+  .project-content .project-large-img { width: 600px !important; height: 490px !important; }
+  .project-content .project-bottom-container { width: 812px !important; grid-template-columns: minmax(0, 600px) 200px !important; }
+  .project-content .project-text-block { width: 600px !important; }
+  .project-content.mindplug-project .project-left-column,
+  .project-content.berlin-zine-project .project-left-column { width: 812px !important; height: 490px !important; }
+}
+@media (max-width: 1023px) {
+  .project-content .project-wrapper { grid-template-columns: 180px 12px 500px !important; width: 692px !important; }
+  .project-content .project-left-column { width: 180px !important; }
+  .project-content .project-small-img { width: 180px !important; height: 223px !important; flex-basis: 223px !important; }
+  .project-content .project-large-img { width: 500px !important; height: 408px !important; }
+  .project-content .project-bottom-container { width: 692px !important; grid-template-columns: minmax(0, 500px) 180px !important; }
+  .project-content .project-text-block { width: 500px !important; }
+  .project-content.mindplug-project .project-left-column,
+  .project-content.berlin-zine-project .project-left-column { width: 692px !important; height: 408px !important; }
+}
+@media (max-width: 767px) {
+  .project-content .project-wrapper { display: flex !important; flex-direction: column !important; width: 100% !important; }
+  .project-content .project-left-column { width: 100% !important; flex-direction: row !important; flex-wrap: wrap !important; }
+  .project-content .project-small-img { width: calc(50% - 6px) !important; height: 200px !important; flex: 0 0 calc(50% - 6px) !important; }
+  .project-content .project-large-img { width: 100% !important; height: auto !important; aspect-ratio: 977 / 595; }
+  .project-content .project-bottom-container { display: flex !important; flex-direction: column !important; width: 100% !important; gap: 15px !important; margin-top: 16px !important; }
+  .project-content .project-text-block { width: 100% !important; }
+  .project-content .project-go-back { align-self: flex-end !important; margin-left: auto !important; }
+  .project-content.mindplug-project .project-left-column,
+  .project-content.berlin-zine-project .project-left-column { width: 100% !important; height: auto !important; aspect-ratio: 977 / 595; }
+  .project-content.event-posters-project .project-left-column { width: 100% !important; }
+}
+
+
+/* Final correction: keep the project footer grid within the media container. */
+.project-content .project-bottom-container {
+  grid-template-columns: minmax(0, 730px) minmax(0, 1fr) !important;
+  column-gap: 12px !important;
+  width: 977px !important; max-width: 100% !important; box-sizing: border-box !important;
+}
+.project-content .project-go-back {
+  grid-column: 2 !important; justify-self: end !important; align-self: start !important;
+  width: max-content !important; max-width: 100% !important; margin: 0 !important;
+  position: static !important; box-sizing: border-box !important;
+}
+@media (max-width: 1379px) { .project-content .project-bottom-container { grid-template-columns: minmax(0, 600px) minmax(0, 1fr) !important; width: 812px !important; } }
+@media (max-width: 1023px) { .project-content .project-bottom-container { grid-template-columns: minmax(0, 500px) minmax(0, 1fr) !important; width: 692px !important; } }
+@media (max-width: 767px) {
+  .project-content .project-bottom-container { display: flex !important; flex-direction: column !important; width: 100% !important; max-width: 100% !important; gap: 15px !important; }
+  .project-content .project-go-back { align-self: flex-end !important; margin: 0 !important; width: max-content !important; }
+}
