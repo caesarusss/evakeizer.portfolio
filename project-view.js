@@ -68,8 +68,17 @@
     if (window.applyPortfolioLanguage) window.applyPortfolioLanguage();
   }
   function closeProject() {
-    panel?.classList.remove('active');
+    if (!panel) return;
+    panel.classList.remove('active');
     document.body.classList.remove('project-open');
+    const cardsPanel = document.querySelector('.content');
+    if (cardsPanel) {
+      cardsPanel.style.opacity = '';
+      cardsPanel.style.visibility = '';
+      cardsPanel.style.pointerEvents = '';
+    }
+    document.querySelectorAll('.card.selected').forEach(c => c.classList.remove('selected'));
+    document.dispatchEvent(new Event('project:closed'));
   }
   document.addEventListener('click', e => {
     const card = e.target.closest('.card:not(.empty-card)');
