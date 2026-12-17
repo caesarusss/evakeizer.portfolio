@@ -2268,3 +2268,47 @@ body.project-open .content {
   .project-content .project-bottom-container { display: flex !important; flex-direction: column !important; width: 100% !important; max-width: 100% !important; gap: 15px !important; }
   .project-content .project-go-back { align-self: flex-end !important; margin: 0 !important; width: max-content !important; }
 }
+
+
+/* Definitive footer alignment: keep go back inside the project media width. */
+.project-content .project-bottom-container {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.project-content .project-text-block {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+.project-content .project-go-back {
+  flex: 0 0 auto !important;
+  margin: 0 0 0 auto !important;
+  margin-left: auto !important;
+  align-self: flex-start !important;
+  justify-self: auto !important;
+  width: max-content !important;
+  max-width: 100% !important;
+  position: static !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 767px) {
+  .project-content .project-bottom-container {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  .project-content .project-text-block { flex: 1 1 auto !important; width: auto !important; }
+  .project-content .project-go-back { flex: 0 0 auto !important; align-self: flex-start !important; margin-left: auto !important; }
+}
